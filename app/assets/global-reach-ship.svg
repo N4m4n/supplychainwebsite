@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Cargo ship</title>
+  <g fill="#fff">
+    <path d="M8 39h48l-5.2 9.2a7 7 0 0 1-6.1 3.5H19.3a7 7 0 0 1-6.1-3.5L8 39Z"/>
+    <path d="M16 35V25h9v10h-9Zm11 0V19h10v16H27Zm12 0V27h8v8h-8Z"/>
+    <path d="M19 22h5v-5h-5v5Zm10-6h6v-5h-6v5Zm12 8h5v-5h-5v5Z"/>
+    <path d="M7 55c4-2.5 7-2.5 11 0s7 2.5 11 0 7-2.5 11 0 7 2.5 11 0 7-2.5 11 0v3c-4-2.5-7-2.5-11 0s-7 2.5-11 0-7-2.5-11 0-7 2.5-11 0-7-2.5-11 0v-3Z"/>
+  </g>
+</svg>

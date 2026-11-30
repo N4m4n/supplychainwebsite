@@ -1,4 +1,4 @@
-function TrustIcon({ kind }: { kind: "shield" | "eye" | "handshake" }) {
+export function TrustIcon({ kind }: { kind: "shield" | "eye" | "handshake" }) {
   if (kind === "shield") {
     return (
       <svg aria-hidden="true" fill="none" viewBox="0 0 40 40">

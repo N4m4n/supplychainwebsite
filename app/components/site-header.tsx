@@ -1,17 +1,39 @@
+"use client";
+
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import globeImage from "../assets/globe_image.png";
 
-const navigationItems = [
-  "Home",
-  "Our Services",
-  "Ports & Routes",
-  "About Us",
-  "Our Clients",
-  "Insights",
-  "Contact Us",
+const serviceItems = [
+  "Product Registrations",
+  "Pre-Shipment Process",
+  "Freight Forwarding",
+  "Customs and Compliance",
+  "Delivery from Ports",
+  "Exports",
+  "Value Added Services",
 ];
 
-export function SiteHeader() {
+type SitePage = "home" | "about" | "contact";
+
+export function SiteHeader({ activePage = "home" }: { activePage?: SitePage }) {
+  const pathname = usePathname();
+  const servicesMenuRef = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    if (servicesMenuRef.current) {
+      servicesMenuRef.current.open = false;
+    }
+  }, [pathname]);
+
+  function closeServicesMenu() {
+    if (servicesMenuRef.current) {
+      servicesMenuRef.current.open = false;
+    }
+  }
+
   return (
     <header className="site-header">
       <div className="brand">
@@ -29,18 +51,45 @@ export function SiteHeader() {
         </span>
       </div>
       <nav className="primary-navigation" aria-label="Main navigation">
-        {navigationItems.map((item) => (
-          <span
-            key={item}
-            className={item === "Home" ? "nav-current" : undefined}
-            aria-current={item === "Home" ? "page" : undefined}
-          >
-            {item}
-          </span>
-        ))}
-        <span className="quote-link">
-          Get a Quote <span aria-hidden="true">→</span>
-        </span>
+        <Link
+          className={`nav-link${activePage === "home" ? " nav-current" : ""}`}
+          href="/"
+          aria-current={activePage === "home" ? "page" : undefined}
+          onClick={closeServicesMenu}
+        >
+          Home
+        </Link>
+        <details className="nav-dropdown" ref={servicesMenuRef}>
+          <summary className="nav-link nav-dropdown-trigger">
+            Our Services
+            <svg aria-hidden="true" viewBox="0 0 12 12">
+              <path d="m2 4 4 4 4-4" />
+            </svg>
+          </summary>
+          <div className="nav-dropdown-menu">
+            {serviceItems.map((service) => (
+              <Link key={service} href="/#services" onClick={closeServicesMenu}>
+                {service}
+              </Link>
+            ))}
+          </div>
+        </details>
+        <Link
+          className={`nav-link${activePage === "about" ? " nav-current" : ""}`}
+          href="/about"
+          aria-current={activePage === "about" ? "page" : undefined}
+          onClick={closeServicesMenu}
+        >
+          About Us
+        </Link>
+        <Link
+          className={`nav-link${activePage === "contact" ? " nav-current" : ""}`}
+          href="/contact"
+          aria-current={activePage === "contact" ? "page" : undefined}
+          onClick={closeServicesMenu}
+        >
+          Contact Us
+        </Link>
       </nav>
     </header>
   );
