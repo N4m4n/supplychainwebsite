@@ -9,12 +9,15 @@ export function AboutSection() {
           <em>Two directions.</em>
         </h1>
         <p className="about-lead">
-          We are building a one-stop, reliable supply chain solution connecting
-          the world to Nigeria and Nigeria to the world.
+          We are building a one-stop reliable supply chain solution for the
+          world to Nigeria and Nigeria to the world.
         </p>
         <p className="about-description">
           We remain committed to providing transparent, sustainable solutions
-          to our partners in Nigeria, one of the most complex markets in Africa.
+          to our partners in one of the most complex markets in Africa, Nigeria.
+          Our services are built across cross-border freight (ocean and air),
+          customs clearance and compliance, and value-added activities for
+          Nigeria&apos;s trade system.
         </p>
       </div>
 

@@ -7,6 +7,10 @@
   --ink: #12392f;
   --muted: #587168;
   --paper: #fbfcf8;
+  --page-gradient:
+    radial-gradient(ellipse at 70% 22%, rgba(255, 255, 255, .76) 0 3%, transparent 14%),
+    radial-gradient(ellipse at 90% 17%, rgba(255, 255, 255, .42) 0 4%, transparent 14%),
+    linear-gradient(104deg, #fff 0%, #fff 31%, #e8f6ff 46%, #8ecdf4 68%, #5db2e4 100%);
 }
 
 @theme inline {
@@ -58,13 +62,21 @@ button:focus-visible,
   min-height: 730px;
   padding: 28px clamp(28px, 5.2vw, 88px) 118px;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 70% 22%, rgba(255, 255, 255, .76) 0 3%, transparent 14%),
-    radial-gradient(ellipse at 90% 17%, rgba(255, 255, 255, .42) 0 4%, transparent 14%),
-    linear-gradient(104deg, #fff 0%, #fff 31%, #e8f6ff 46%, #8ecdf4 68%, #5db2e4 100%);
+  background: var(--page-gradient);
 }
 
-.hero::before {
+.hero,
+.regulatory-hero,
+.pre-shipment-hero,
+.freight-hero {
+  isolation: isolate;
+  background: var(--page-gradient);
+}
+
+.hero::before,
+.regulatory-hero::before,
+.pre-shipment-hero::before,
+.freight-hero::before {
   position: absolute;
   z-index: -1;
   inset: 0 0 0 31%;
@@ -75,7 +87,10 @@ button:focus-visible,
   content: "";
 }
 
-.hero::after {
+.hero::after,
+.regulatory-hero::after,
+.pre-shipment-hero::after,
+.freight-hero::after {
   position: absolute;
   z-index: -1;
   right: -9%;
@@ -248,7 +263,7 @@ button:focus-visible,
 
 .regulatory-page {
   min-height: 100vh;
-  background: #eef5f1;
+  background: var(--page-gradient);
 }
 
 .regulatory-hero {
@@ -256,19 +271,6 @@ button:focus-visible,
   min-height: 820px;
   overflow: hidden;
   padding: 28px clamp(28px, 5.2vw, 88px) 56px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, .18), rgba(7, 79, 51, .08)),
-    url("/trade-sea.svg");
-  background-position: center;
-  background-size: cover;
-}
-
-.regulatory-hero::before {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(236, 246, 248, .82) 0 42%, rgba(255, 255, 255, .15) 72%, rgba(4, 67, 47, .32));
-  content: "";
 }
 
 .regulatory-hero > * {
@@ -412,7 +414,7 @@ button:focus-visible,
 
 .pre-shipment-page {
   min-height: 100vh;
-  background: #eef5f1;
+  background: var(--page-gradient);
 }
 
 .pre-shipment-hero {
@@ -420,9 +422,6 @@ button:focus-visible,
   min-height: 820px;
   overflow: hidden;
   padding: 28px clamp(28px, 5.2vw, 88px) 56px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, .94) 0 52%, rgba(235, 247, 246, .86) 100%),
-    #eef5f1;
 }
 
 .pre-shipment-hero > * {
@@ -649,6 +648,129 @@ button:focus-visible,
 
   .pre-shipment-description {
     min-height: 70px;
+  }
+}
+
+.freight-page {
+  min-height: 100vh;
+  background: var(--page-gradient);
+}
+
+.freight-hero {
+  position: relative;
+  min-height: 820px;
+  overflow: hidden;
+  padding: 28px clamp(28px, 5.2vw, 88px) 56px;
+}
+
+.freight-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.freight-hero > .site-header {
+  z-index: 10;
+}
+
+.freight-banner {
+  margin-top: 24px;
+  border-radius: 14px;
+  padding: 18px 24px 16px;
+  background: linear-gradient(135deg, #174f85, #203f73);
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 10px 24px rgba(4, 75, 49, .12);
+}
+
+.freight-banner h1 {
+  margin: 0;
+  font-size: clamp(34px, 4vw, 56px);
+  line-height: 1.05;
+}
+
+.freight-banner p {
+  margin: 8px 0 0;
+  font-size: clamp(14px, 1.4vw, 20px);
+  font-weight: 700;
+}
+
+.freight-intro {
+  width: min(940px, 82%);
+  margin: 22px auto 34px;
+  border-radius: 999px;
+  padding: 18px 36px;
+  background: #08733c;
+  color: #fff;
+  font-size: clamp(14px, 1.25vw, 17px);
+  line-height: 1.5;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(4, 75, 49, .14);
+}
+
+.freight-card-grid {
+  display: grid;
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.compliance-card-grid {
+  width: min(1200px, 96%);
+  gap: 20px;
+}
+
+.freight-card {
+  overflow: hidden;
+  border: 5px solid #08733c;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(4, 75, 49, .16);
+  text-align: center;
+}
+
+.freight-card-image {
+  display: block;
+  width: 100%;
+  height: clamp(230px, 30vw, 390px);
+  object-fit: cover;
+}
+
+.freight-card h2 {
+  margin: 0;
+  padding: 16px;
+  background: #08733c;
+  color: #fff;
+  font-size: clamp(20px, 2vw, 28px);
+}
+
+.compliance-card-grid .freight-card-image {
+  height: clamp(200px, 24vw, 320px);
+}
+
+@media (max-width: 700px) {
+  .freight-hero {
+    padding-inline: 16px;
+  }
+
+  .freight-intro {
+    width: 100%;
+    border-radius: 24px;
+    padding-inline: 22px;
+  }
+
+  .freight-card-grid {
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .compliance-card-grid {
+    width: 100%;
+  }
+
+  .freight-card-image {
+    height: 260px;
   }
 }
 

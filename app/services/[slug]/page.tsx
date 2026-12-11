@@ -263,6 +263,109 @@ export default async function ServicePage({
     );
   }
 
+  if (slug === "freight-forwarding") {
+    return (
+      <main className="freight-page">
+        <section className="freight-hero">
+          <SiteHeader />
+
+          <div className="freight-banner">
+            <h1>Freight Forwarding</h1>
+            <p>Sea and air freight, planned around your shipment</p>
+          </div>
+
+          <p className="freight-intro">
+            Selecting of right set of shipping line and Port is equally important for success in
+            Nigeria or any part of the world. Planning to avoid rush of Festive seasons, Congestions
+            and disruptions across the globe is key for success.
+          </p>
+
+          <div className="freight-card-grid">
+            <article className="freight-card">
+              <Image
+                alt="Airplane in flight representing air freight"
+                className="freight-card-image"
+                height={600}
+                src="/service-assets/airplane.png"
+                width={900}
+              />
+              <h2>Air Freight</h2>
+            </article>
+            <article className="freight-card">
+              <Image
+                alt="Cargo ship representing sea freight"
+                className="freight-card-image"
+                height={600}
+                src="/service-assets/ship.png"
+                width={900}
+              />
+              <h2>Sea Freight</h2>
+            </article>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  if (slug === "customs-and-compliance") {
+    const complianceCards = [
+      {
+        title: "Customs Laws and Procedures",
+        image: "/service-assets/audit1.png",
+        alt: "Customs compliance review",
+      },
+      {
+        title: "Documentation Requirements",
+        image: "/service-assets/audit2.png",
+        alt: "International trade documentation",
+      },
+      {
+        title: "Shipment Compliance",
+        image: "/service-assets/audit3.png",
+        alt: "Shipment customs compliance",
+      },
+    ];
+
+    return (
+      <main className="freight-page">
+        <section className="freight-hero">
+          <SiteHeader />
+
+          <div className="freight-banner">
+            <h1>Customs and Compliance</h1>
+            <p>Guidance through customs laws, procedures and documentation</p>
+          </div>
+
+          <p className="freight-intro">
+            Customs compliance is one of the most important pillars of international trade. Whether a
+            company imports goods into Nigeria, India, the USA, the UK, or any other country, it must
+            follow the customs laws, procedures, documentation requirements and regulations of the
+            destination country.
+            <br />
+            <br />
+            We firmly believe that customs compliance is not a choice; it is a legal obligation. Our
+            experienced team handles this very well for your shipments.
+          </p>
+
+          <div className="freight-card-grid compliance-card-grid">
+            {complianceCards.map((card) => (
+              <article className="freight-card" key={card.image}>
+                <Image
+                  alt={card.alt}
+                  className="freight-card-image"
+                  height={600}
+                  src={card.image}
+                  width={900}
+                />
+                <h2>{card.title}</h2>
+              </article>
+            ))}
+          </div>
+        </section>
+      </main>
+    );
+  }
+
   return (
     <main className="site-shell">
       <section className="hero">
