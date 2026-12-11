@@ -12,9 +12,12 @@ export function ContactSection() {
           <em>your next import.</em>
         </h1>
         <p className="contact-description">
-          Tell us what you are importing, where you are sourcing it and where
-          you need support. We&rsquo;ll discuss the requirements, next steps and
-          the costs to consider.
+          We act as your inside partners and understand the requirements in
+          detail. We do not just provide plain logistics; we provide full
+          guidance on the best way to do the transaction right from product
+          registration till safe delivery of goods to your warehouse. Our hands
+          on experience and commercial background make us unique in the Nigeria
+          Trade Ecosystem. Kindly advise us what services you need.
         </p>
       </div>
 

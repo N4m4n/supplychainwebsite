@@ -7,13 +7,13 @@ import { useEffect, useRef } from "react";
 import globeImage from "../assets/globe_image.png";
 
 const serviceItems = [
-  "Product Registrations",
-  "Pre-Shipment Process",
-  "Freight Forwarding",
-  "Customs and Compliance",
-  "Delivery from Ports",
-  "Exports",
-  "Value Added Services",
+  { label: "Regulatory Affairs", href: "/services/regulatory-affairs" },
+  { label: "Pre-Shipment Process", href: "/services/pre-shipment-process" },
+  { label: "Freight Forwarding (sea and air)", href: "/services/freight-forwarding" },
+  { label: "Customs and Compliance", href: "/services/customs-and-compliance" },
+  { label: "Delivery from Ports", href: "/services/delivery-from-ports" },
+  { label: "Exports", href: "/services/exports" },
+  { label: "Value Added Services", href: "/services/value-added-services" },
 ];
 
 type SitePage = "home" | "about" | "contact";
@@ -68,8 +68,8 @@ export function SiteHeader({ activePage = "home" }: { activePage?: SitePage }) {
           </summary>
           <div className="nav-dropdown-menu">
             {serviceItems.map((service) => (
-              <Link key={service} href="/#services" onClick={closeServicesMenu}>
-                {service}
+              <Link key={service.href} href={service.href} onClick={closeServicesMenu}>
+                {service.label}
               </Link>
             ))}
           </div>
