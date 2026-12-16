@@ -15,18 +15,20 @@ import reliableFleetIcon from "../../assets/reliable_fleet.svg";
 import secureCargoIcon from "../../assets/secure_cargo.svg";
 import { SiteHeader } from "../../components/site-header";
 
-const services: Record<string, string> = {
-  "regulatory-affairs": "Regulatory Affairs",
-  "pre-shipment-process": "Pre-Shipment Process",
-  "freight-forwarding": "Freight Forwarding (sea and air)",
-  "customs-and-compliance": "Customs and Compliance",
-  "delivery-from-ports": "Delivery from Ports",
-  exports: "Exports",
-  "value-added-services": "Value Added Services",
-};
+const serviceSlugs = [
+  "regulatory-affairs",
+  "pre-shipment-process",
+  "freight-forwarding",
+  "customs-and-compliance",
+  "delivery-from-ports",
+  "exports",
+  "value-added-services",
+] as const;
+
+const validServiceSlugs = new Set<string>(serviceSlugs);
 
 export function generateStaticParams() {
-  return Object.keys(services).map((slug) => ({ slug }));
+  return serviceSlugs.map((slug) => ({ slug }));
 }
 
 export default async function ServicePage({
@@ -36,7 +38,7 @@ export default async function ServicePage({
 }) {
   const { slug } = await params;
 
-  if (!services[slug]) {
+  if (!validServiceSlugs.has(slug)) {
     notFound();
   }
 
@@ -511,22 +513,13 @@ export default async function ServicePage({
           <div className="value-services-grid">
             {valueAddedServices.map((service) => (
               <article className="value-service-card" key={service.title}>
-                {service.image ? (
-                  <Image
-                    alt={service.alt}
-                    className="value-service-image"
-                    height={180}
-                    src={service.image}
-                    width={240}
-                  />
-                ) : (
-                  <span className="value-service-icon" aria-hidden="true">
-                    <svg viewBox="0 0 64 64">
-                      <path d="M8 40V26h29v14M37 31h11l8 9v9H8v-9M15 49a5 5 0 1 0 10 0m18 0a5 5 0 1 0 10 0" />
-                      <path d="M15 26l5-10h18v10M27 16v10m-9 7h8m6 0h8" />
-                    </svg>
-                  </span>
-                )}
+                <Image
+                  alt={service.alt}
+                  className="value-service-image"
+                  height={180}
+                  src={service.image}
+                  width={240}
+                />
                 <h2>
                   {service.title.split("\n").map((line) => (
                     <span key={line}>{line}</span>
@@ -550,12 +543,4 @@ export default async function ServicePage({
       </main>
     );
   }
-
-  return (
-    <main className="site-shell">
-      <section className="hero">
-        <SiteHeader activePage="services" />
-      </section>
-    </main>
-  );
 }
