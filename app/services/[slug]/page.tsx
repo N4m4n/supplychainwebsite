@@ -44,7 +44,7 @@ export default async function ServicePage({
     return (
       <main className="regulatory-page">
         <section className="regulatory-hero">
-          <SiteHeader />
+          <SiteHeader activePage="services" />
 
           <div className="regulatory-heading">
             <h1>Regulatory Affairs</h1>
@@ -174,7 +174,7 @@ export default async function ServicePage({
     return (
       <main className="pre-shipment-page">
         <section className="pre-shipment-hero">
-          <SiteHeader />
+          <SiteHeader activePage="services" />
 
           <div className="pre-shipment-banner">
             <h1>The Pre-Shipment Process</h1>
@@ -280,7 +280,7 @@ export default async function ServicePage({
     return (
       <main className="freight-page">
         <section className="freight-hero">
-          <SiteHeader />
+          <SiteHeader activePage="services" />
 
           <div className="freight-banner">
             <h1>Freight Forwarding</h1>
@@ -342,7 +342,7 @@ export default async function ServicePage({
     return (
       <main className="freight-page">
         <section className="freight-hero">
-          <SiteHeader />
+          <SiteHeader activePage="services" />
 
           <div className="freight-banner">
             <h1>Customs and Compliance</h1>
@@ -391,7 +391,7 @@ export default async function ServicePage({
     return (
       <main className="delivery-page">
         <section className="delivery-hero">
-          <SiteHeader />
+          <SiteHeader activePage="services" />
 
           <div className="delivery-hero-copy">
             <p className="delivery-eyebrow">Port to Destination</p>
@@ -449,7 +449,7 @@ export default async function ServicePage({
           />
         </div>
         <div className="exports-content">
-          <SiteHeader />
+          <SiteHeader activePage="services" />
           <aside className="exports-ports-card" aria-labelledby="exports-ports-heading">
             <h1 id="exports-ports-heading">Nigeria&rsquo;s key ports</h1>
             <ul>
@@ -500,7 +500,7 @@ export default async function ServicePage({
     return (
       <main className="value-services-page">
         <section className="value-services-hero">
-          <SiteHeader />
+          <SiteHeader activePage="services" />
 
           <div className="value-services-heading">
             <p className="value-services-eyebrow">Beyond logistics</p>
@@ -554,7 +554,7 @@ export default async function ServicePage({
   return (
     <main className="site-shell">
       <section className="hero">
-        <SiteHeader />
+        <SiteHeader activePage="services" />
       </section>
     </main>
   );

@@ -16,7 +16,7 @@ const serviceItems = [
   { label: "Value Added Services", href: "/services/value-added-services" },
 ];
 
-type SitePage = "home" | "about" | "contact";
+type SitePage = "home" | "services" | "about" | "contact";
 
 export function SiteHeader({ activePage = "home" }: { activePage?: SitePage }) {
   const pathname = usePathname();
@@ -60,7 +60,10 @@ export function SiteHeader({ activePage = "home" }: { activePage?: SitePage }) {
           Home
         </Link>
         <details className="nav-dropdown" ref={servicesMenuRef}>
-          <summary className="nav-link nav-dropdown-trigger">
+          <summary
+            aria-current={activePage === "services" ? "page" : undefined}
+            className={`nav-link nav-dropdown-trigger${activePage === "services" ? " nav-current" : ""}`}
+          >
             Our Services
             <svg aria-hidden="true" viewBox="0 0 12 12">
               <path d="m2 4 4 4 4-4" />
