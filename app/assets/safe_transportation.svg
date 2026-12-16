@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#102347" stroke-width="2.75">
+  
+  <path d="M32 6L12 14V30C12 43.5 20.5 55.2 32 59C43.5 55.2 52 43.5 52 30V14L32 6Z" />
+  
+  <path d="M32 11.5L17 17.5V30C17 40.5 23.5 49.6 32 53C40.5 49.6 47 40.5 47 30V17.5L32 11.5Z" stroke-width="2" />
+  
+  <polyline points="24 32 29.5 37.5 40.5 26.5" />
+</svg>

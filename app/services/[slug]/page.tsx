@@ -1,5 +1,18 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import deliveryBaseImage from "../../assets/base_image_delivery_from_ports.png";
+import bipcImage from "../../assets/Gemini_Generated_Image_60952321f4943d24-2.png";
+import aeoImage from "../../assets/Gemini_Generated_Image_60952321f4943d24-3.png";
+import ckdImage from "../../assets/Gemini_Generated_Image_60952321f4943d24.png";
+import ecowasImage from "../../assets/Gemini_Generated_Image_852e4289be18f1e5-3.png";
+import factoryImage from "../../assets/Gemini_Generated_Image_852e4289be18f1e5-4.png";
+import valueServicesBottomImage from "../../assets/bottom_value_added.png";
+import exportBackgroundImage from "../../assets/export_base_imge.png";
+import onTimeIcon from "../../assets/on_time.svg";
+import realTimeTrackingIcon from "../../assets/real_time_tracking.svg";
+import safeTransportationIcon from "../../assets/safe_transportation.svg";
+import reliableFleetIcon from "../../assets/reliable_fleet.svg";
+import secureCargoIcon from "../../assets/secure_cargo.svg";
 import { SiteHeader } from "../../components/site-header";
 
 const services: Record<string, string> = {
@@ -360,6 +373,178 @@ export default async function ServicePage({
                 <h2>{card.title}</h2>
               </article>
             ))}
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  if (slug === "delivery-from-ports") {
+    const deliveryFeatures = [
+      { title: "Safe Transportation", image: safeTransportationIcon, alt: "Safe transportation shield" },
+      { title: "Reliable Fleet", image: reliableFleetIcon, alt: "Reliable delivery fleet" },
+      { title: "Secure Cargo Handling", image: secureCargoIcon, alt: "Secure cargo handling" },
+      { title: "Real-Time Tracking", image: realTimeTrackingIcon, alt: "Real-time shipment tracking" },
+      { title: "On-Time Delivery", image: onTimeIcon, alt: "On-time delivery clock" },
+    ];
+
+    return (
+      <main className="delivery-page">
+        <section className="delivery-hero">
+          <SiteHeader />
+
+          <div className="delivery-hero-copy">
+            <p className="delivery-eyebrow">Port to Destination</p>
+            <h1>
+              Delivery from Ports
+              <span>(Safety and Reliability)</span>
+            </h1>
+          </div>
+
+          <div className="delivery-visual" aria-label="Cargo ship and trucks delivering goods">
+            <Image
+              alt="Cargo ship at port with container trucks on the road"
+              fill
+              priority
+              sizes="100vw"
+              src={deliveryBaseImage}
+            />
+          </div>
+
+          <div className="delivery-feature-strip" aria-label="Delivery service features">
+            {deliveryFeatures.map((feature) => (
+              <article className="delivery-feature" key={feature.title}>
+                <Image
+                  alt={feature.alt}
+                  height={64}
+                  src={feature.image}
+                  width={64}
+                />
+                <h2>{feature.title}</h2>
+              </article>
+            ))}
+          </div>
+
+          <p className="delivery-tagline">
+            Supply chains that keep business moving
+          </p>
+        </section>
+      </main>
+    );
+  }
+
+  if (slug === "exports") {
+    const keyPorts = ["Apapa", "Tin can island", "Lekki deep sea port", "Onne"];
+
+    return (
+      <main className="exports-page">
+        <div className="exports-background-frame">
+          <Image
+            alt=""
+            className="exports-background"
+            fill
+            priority
+            sizes="100vw"
+            src={exportBackgroundImage}
+          />
+        </div>
+        <div className="exports-content">
+          <SiteHeader />
+          <aside className="exports-ports-card" aria-labelledby="exports-ports-heading">
+            <h1 id="exports-ports-heading">Nigeria&rsquo;s key ports</h1>
+            <ul>
+              {keyPorts.map((port) => (
+                <li key={port}>{port}</li>
+              ))}
+            </ul>
+          </aside>
+        </div>
+      </main>
+    );
+  }
+
+  if (slug === "value-added-services") {
+    const valueAddedServices = [
+      {
+        title: "ECOWAS\nApprovals",
+        description: "Trade freely across West Africa",
+        image: ecowasImage,
+        alt: "ECOWAS emblem representing regional trade approvals",
+      },
+      {
+        title: "Factory\nRegistrations",
+        description: "Get your business compliant",
+        image: factoryImage,
+        alt: "Factory representing factory registration",
+      },
+      {
+        title: "CKD\nApprovals",
+        description: "Support for CKD operations",
+        image: ckdImage,
+        alt: "Car undergoing CKD assembly and inspection",
+      },
+      {
+        title: "BIPC",
+        description: "Smooth business registration process",
+        image: bipcImage,
+        alt: "Business Information Processing Centre emblem",
+      },
+      {
+        title: "AEO\nCertifications",
+        description: "Trusted global trade partner",
+        image: aeoImage,
+        alt: "AEO global trade certification emblem",
+      },
+    ];
+
+    return (
+      <main className="value-services-page">
+        <section className="value-services-hero">
+          <SiteHeader />
+
+          <div className="value-services-heading">
+            <p className="value-services-eyebrow">Beyond logistics</p>
+            <h1>Value Added Services</h1>
+            <p>Your Complete Trade Support Partner</p>
+          </div>
+
+          <div className="value-services-grid">
+            {valueAddedServices.map((service) => (
+              <article className="value-service-card" key={service.title}>
+                {service.image ? (
+                  <Image
+                    alt={service.alt}
+                    className="value-service-image"
+                    height={180}
+                    src={service.image}
+                    width={240}
+                  />
+                ) : (
+                  <span className="value-service-icon" aria-hidden="true">
+                    <svg viewBox="0 0 64 64">
+                      <path d="M8 40V26h29v14M37 31h11l8 9v9H8v-9M15 49a5 5 0 1 0 10 0m18 0a5 5 0 1 0 10 0" />
+                      <path d="M15 26l5-10h18v10M27 16v10m-9 7h8m6 0h8" />
+                    </svg>
+                  </span>
+                )}
+                <h2>
+                  {service.title.split("\n").map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
+                </h2>
+                <p>{service.description}</p>
+              </article>
+            ))}
+          </div>
+
+          <div className="value-services-visual">
+            <Image
+              alt="Cargo ship, truck, and Nigeria flag representing compliant, reliable, globally connected trade"
+              className="value-services-bottom-image"
+              fill
+              sizes="100vw"
+              src={valueServicesBottomImage}
+            />
           </div>
         </section>
       </main>
